@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Université de Yassa - Excellence Académique</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        :root {
+            --green-cam: #007a5e;
+            --red-cam: #ce1126;
+            --yellow-cam: #fcd116;
+            --dark: #1a1a1a;
+            --gray-light: #f4f4f4;
+        }
+
+        /* IMAGE D'ARRIÈRE-PLAN GLOBALE (Ligne modifiable) */
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            margin: 0; 
+            background: url('https://images.unsplash.com/photo-1541339907198-e08756ebafe3?w=1200') no-repeat center center fixed; 
+            background-size: cover;
+            color: #333; 
+        }
+
+        header { 
+            background: rgba(255, 255, 255, 0.95); 
+            padding: 15px 5%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-bottom: 5px solid var(--red-cam); 
+        }
+
+        .school-name { margin:0; color: var(--green-cam); font-size: 1.8em; font-weight: 800; }
+        .contact-info { text-align: right; font-size: 0.8em; color: #444; }
+
+        .hero {
+            height: 50vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            background: rgba(0, 0, 0, 0.5);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .btn-access-search {
+            background: var(--yellow-cam);
+            color: var(--dark);
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        /* GALERIE ORIGINALE */
+        .gallery-section { padding: 40px 5%; text-align: center; background: rgba(255, 255, 255, 0.9); }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; max-width: 1200px; margin: auto; }
+        .gallery-item { overflow: hidden; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); position: relative; cursor: pointer; }
+        .gallery-item img { width: 100%; height: 200px; object-fit: cover; display: block; transition: 0.4s; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-caption { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0, 122, 94, 0.8); color: white; padding: 10px; font-weight: 600; }
+
+        /* RECHERCHE ET MODALES */
+        .overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 2000; justify-content: center; align-items: center; }
+        .search-popup { background: white; padding: 30px; border-radius: 15px; width: 90%; max-width: 450px; position: relative; }
+        .search-box { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
+        .search-box input, .search-box select { padding: 10px; border-radius: 5px; border: 1px solid #ccc; }
+        
+        .student-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 3000; justify-content: center; align-items: center; }
+        .details-card { background: white; width: 92%; max-width: 800px; padding: 30px; border-radius: 15px; position: relative; }
+        
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; margin-top: 20px; }
+        .info-item { background: var(--gray-light); padding: 15px; border-radius: 8px; border-left: 5px solid var(--yellow-cam); }
+
+        .btn-return { background: var(--green-cam); color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin-top: 20px; font-weight: 600; }
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 25px; cursor: pointer; border: none; background: none; }
+        
+        /* IMAGE ZOOM VIEWER */
+        #imageViewer { display: none; position: fixed; z-index: 4000; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); justify-content: center; align-items: center; }
+        #imageViewer img { max-width: 90%; max-height: 80%; border: 4px solid white; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div>
+        <h1 class="school-name">UNIVERSITÉ DE YASSA</h1>
+        <p style="margin:0; font-weight:600; color:var(--red-cam)">Innovation - Technologie - Avenir</p>
+    </div>
+    <div class="contact-info">
+        📍 Yassa, Douala | BP: 1245<br>
+        📞 +237 699 00 11 22 | info@univ-yassa.cm
+    </div>
+</header>
+
+<section class="hero">
+    <h1 style="font-size: 3em;">Bâtissez votre avenir à Yassa</h1>
+    <p>Un campus d'excellence pour les leaders de demain</p>
+    <button class="btn-access-search" onclick="openSearch()">LANCER UNE RECHERCHE</button>
+</section>
+
+<section class="gallery-section">
+    <h2 style="color: var(--green-cam);">Découvrez notre Campus</h2>
+    <div class="gallery-grid">
+        <div class="gallery-item" onclick="zoomImg('bibliotheque.jpeg')">
+            <img src="bibliotheque.jpeg" alt="Bibliothèque">
+            <div class="gallery-caption">Bibliothèque Centrale</div>
+        </div>
+        <div class="gallery-item" onclick="zoomImg('labo.jpeg')">
+            <img src="labo.jpeg" alt="Laboratoire">
+            <div class="gallery-caption">Laboratoires Tech</div>
+        </div>
+        <div class="gallery-item" onclick="zoomImg('facade.jpeg')">
+            <img src="facade.jpeg" alt="Façade">
+            <div class="gallery-caption">Bâtiment Administratif</div>
+        </div>
+        <div class="gallery-item" onclick="zoomImg('coure.jpeg')">
+            <img src="coure.jpeg" alt="Cour">
+            <div class="gallery-caption">Espace Étudiant</div>
+        </div>
+    </div>
+</section>
+
+<div id="searchOverlay" class="overlay">
+    <div class="search-popup">
+        <button class="close-btn" onclick="closeAll()">&times;</button>
+        <h3 style="text-align: center;">Trouver un étudiant</h3>
+        <div class="search-box">
+            <input type="text" id="sNom" placeholder="Nom de l'étudiant">
+            <select id="sFil">
+                <option value="">Filière</option>
+                <option value="GL">Génie Logiciel (GL)</option>
+                <option value="GTO">Géomètre Topographe (GTO)</option>
+                <option value="IWD">Web Design (IWD)</option>
+                <option value="IIA">Intelligence Artificiel. (IIA)</option>
+            </select>
+            <select id="sAnn">
+                <option value="">Année</option>
+                <option value="1">1ère Année</option>
+                <option value="2">2ème Année</option>
+            </select>
+            <p style="text-align:center; margin:5px 0;">OU</p>
+            <input type="text" id="sMat" placeholder="Matricule (1 à 4)">
+            <button class="btn-return" style="width:100%" onclick="rechercher()">RECHERCHER</button>
+        </div>
+        <div id="res"></div>
+    </div>
+</div>
+
+<div id="detailModal" class="student-modal">
+    <div class="details-card">
+        <h2 id="d-nom" style="color: var(--green-cam); margin:0;"></h2>
+        <p id="d-info" style="font-weight: bold; color: #666;"></p>
+        
+        <div class="info-grid">
+            <div class="info-item"><h4>Notes</h4><p id="d-not"></p></div>
+            <div class="info-item"><h4>Assiduité</h4><p id="d-ass"></p></div>
+            <div class="info-item"><h4>Scolarité</h4><p id="d-sco"></p></div>
+            <div class="info-item"><h4>Appréciation</h4><p id="d-app"></p></div>
+        </div>
+
+        <button class="btn-return" onclick="backToSearch()">← RETOUR À LA RECHERCHE</button>
+        <button class="btn-return" style="background:#666; margin-left:10px;" onclick="closeAll()">FERMER</button>
+    </div>
+</div>
+
+<div id="imageViewer" onclick="this.style.display='none'">
+    <img id="imgFull" src="">
+</div>
+
+<script>
+    const db = [
+        { mat: "1", nom: "JULIE", fil: "GL", ann: "2", not: "Java: 16, Algorithmique: 15", ass: "Excellente (0 abs)", sco: "Payée 100%", app: "Élève très brillante." },
+        { mat: "2", nom: "ANGELA", fil: "IWD", ann: "1", not: "Design: 18, HTML: 17", ass: "Très bonne (1 abs)", sco: "Reste 50.000 FCFA", app: "Très créative." },
+        { mat: "3", nom: "JUNIOR", fil: "GTO", ann: "2", not: "Réseaux: 12, Sécurité: 11", ass: "Moyenne (5 abs)", sco: "Payée 100%", app: "Peut mieux faire." },
+        { mat: "4", nom: "JOËL", fil: "IIA", ann: "1", not: "Maths: 14, Élec: 13", ass: "Bonne (2 abs)", sco: "Reste 120.000 FCFA", app: "Travailleur et sérieux." }
+    ];
+
+    function openSearch() { document.getElementById('searchOverlay').style.display = 'flex'; }
+    function closeAll() { 
+        document.getElementById('searchOverlay').style.display = 'none'; 
+        document.getElementById('detailModal').style.display = 'none'; 
+    }
+
+    function backToSearch() {
+        document.getElementById('detailModal').style.display = 'none';
+        document.getElementById('searchOverlay').style.display = 'flex';
+    }
+
+    function zoomImg(src) {
+        document.getElementById('imgFull').src = src;
+        document.getElementById('imageViewer').style.display = 'flex';
+    }
+
+    function rechercher() {
+        const n = document.getElementById('sNom').value.toUpperCase();
+        const f = document.getElementById('sFil').value;
+        const a = document.getElementById('sAnn').value;
+        const m = document.getElementById('sMat').value;
+        const resDiv = document.getElementById('res');
+
+        let fnd = db.find(e => (m !== "" && e.mat === m) || (n !== "" && e.nom.includes(n) && e.fil === f && e.ann === a));
+
+        if(fnd) {
+            resDiv.innerHTML = `<div style="background:#d4edda; padding:10px; margin-top:10px; cursor:pointer; border-radius:5px" onclick="voirDetails('${fnd.mat}')">Trouvé : ${fnd.nom} (Cliquez ici)</div>`;
+        } else {
+            resDiv.innerHTML = `<p style="color:red; margin-top:10px">Aucun résultat trouvé.</p>`;
+        }
+    }
+
+    function voirDetails(id) {
+        const e = db.find(x => x.mat === id);
+        document.getElementById('d-nom').innerText = e.nom;
+        document.getElementById('d-info').innerText = `MATRICULE: ${e.mat} | ${e.fil} - Année ${e.ann}`;
+        document.getElementById('d-not').innerText = e.not;
+        document.getElementById('d-ass').innerText = e.ass;
+        document.getElementById('d-sco').innerText = e.sco;
+        document.getElementById('d-app').innerText = e.app;
+        
+        document.getElementById('searchOverlay').style.display = 'none';
+        document.getElementById('detailModal').style.display = 'flex';
+    }
+</script>
+
+</body>
+</html>
